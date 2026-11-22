@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Slf4j
@@ -22,7 +23,7 @@ public class BookingScheduler {
     @Scheduled(fixedRate = 60000)
     @Transactional
     public void releaseExpireBookings() {
-        Instant cutoffTime = Instant.now().minusSeconds(30);
+        Instant cutoffTime = Instant.now().minus(15, ChronoUnit.MINUTES);
         List<Booking> expiredBookings = bookingRepository.findByStatusAndCreatedAtBefore("PENDING_PAYMENT", cutoffTime);
         if (expiredBookings.isEmpty()) {
             return;
