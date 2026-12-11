@@ -30,4 +30,14 @@ public interface TourScheduleRepository extends JpaRepository<TourSchedule, Long
         AND s.heldSeats >= :seats
     """)
     int releaseHeldSeatsAtomic(@Param("scheduleId") Long scheduleId, @Param("seats") int seats);
+
+    @Modifying
+    @Query("""
+        UPDATE TourSchedule s
+        SET s.heldSeats = s.heldSeats - :seats,
+            s.bookedSeats = s.bookedSeats + :seats
+        WHERE s.id = :scheduleId
+        AND s.heldSeats >= :seats
+    """)
+    int confirmSeatsAtomic(@Param("scheduleId") Long scheduleId, @Param("seats") int seats);
 }

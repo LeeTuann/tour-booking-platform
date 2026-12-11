@@ -10,5 +10,13 @@ spring:
       ddl-auto: validate
     show-sql: true
 jwt:
-    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
-    expiration: 86400000
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration: 86400000
+vnpay:
+  tmn-code: ${VNPAY_TMN_CODE:DEMO_TMN_CODE}
+  hash-secret: ${VNPAY_HASH_SECRET:DEMO_HASH_SECRET_KEY_FOR_SANDBOX_TESTING}
+  pay-url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+  return-url: ${VNPAY_RETURN_URL:http://localhost:8080/api/v1/payments/vnpay-return}
+  version: 2.1.0
+  command: pay
+  order-type: other
